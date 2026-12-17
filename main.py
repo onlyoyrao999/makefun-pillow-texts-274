@@ -43,6 +43,11 @@ def write_entry(line: str, path: str = OUTPUT_PATH) -> None:
 def main() -> int:
     entry = validate(LINE)
     write_entry(entry)
+    # Confirm what landed on disk matches the validated line.
+    with open(OUTPUT_PATH, encoding="utf-8") as handle:
+        written = handle.read()
+    if written != entry:
+        raise RuntimeError("written entry does not match the validated line")
     print(f"wrote {len(entry)}-character line to {OUTPUT_PATH}")
     return 0
 
